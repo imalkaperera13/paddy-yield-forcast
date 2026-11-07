@@ -1,0 +1,18 @@
+# PaddyCast app: API + dashboard (+ test/lint tools).
+# numpy and scikit-learn match the Kaggle image that trains the served models
+# (kernel paddy-07-serving-models): the .joblib pickles load reliably only with these versions.
+numpy==2.1.3
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.6.1
+joblib==1.4.2
+pyarrow==18.1.0
+pyyaml==6.0.2
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+streamlit==1.41.1
+requests==2.32.3
+httpx==0.28.1
+pytest==8.3.4
+ruff==0.8.4

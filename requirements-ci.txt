@@ -1,0 +1,8 @@
+# CI: the app pins plus what the pipeline tests import. Heavy Earth Engine / GIS packages are
+# not needed (their tests use fakes or skip without data).
+-r requirements-app.txt
+openpyxl==3.1.5
+matplotlib==3.9.4
+statsmodels==0.14.4
+lightgbm==4.5.0
+xgboost==2.1.3

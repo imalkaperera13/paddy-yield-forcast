@@ -1,0 +1,33 @@
+# docker compose up --build   ->  API http://localhost:8000/docs , dashboard http://localhost:8501
+# Needs on the host (both git-ignored):
+#   models/serving/rf_lead{12,8,4}.joblib + serving_manifest.json   (README: "Get the models")
+#   data/processed/serving_features.parquet                         (python -m src.serving.features)
+services:
+  api:
+    build: .
+    image: paddycast:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models/serving:/srv/paddycast/models/serving:ro
+      - ./data/processed:/srv/paddycast/data/processed:ro
+    restart: unless-stopped
+
+  dashboard:
+    image: paddycast:latest
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port", "8501",
+              "--server.address", "0.0.0.0", "--server.headless", "true"]
+    environment:
+      PADDY_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
