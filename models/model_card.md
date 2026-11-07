@@ -41,6 +41,12 @@ All figures come from honest forward-chaining validation (33 test seasons, 808 d
 - **90% conformal intervals** cover 0.81–0.88 and are 45–53% of mean yield wide.
 - **Decision:** the masked features are **not adopted**. For these districts and leads, the recommended point forecast is the baseline, and any model forecast should be reported next to it.
 
+## Served models (PaddyCast app)
+- **Files:** `models/serving/rf_lead{12,8,4}.joblib` + `serving_manifest.json`, from private Kaggle kernel `paddy-07-serving-models` (`src/serving/train.py`). They are not in git.
+- **What they are:** a random forest per lead on WorldCover-cropland features for the 7 study districts, fitted on all published labels. The 90% interval is split conformal, Mondrian by season, calibrated on the last 3 harvest years.
+- **Where the numbers are:** the fitted parameters, q per season and calibration years are recorded in `serving_manifest.json` by the run. Accuracy is **not** measured on these fits; the backtest in `results/RESULTS.md` §11 applies. RF unmasked RMSE was 636.0 / 644.1 / 648.2 kg/ha at 4 / 8 / 12 weeks, vs 621.6 for the baseline, and 90% coverage was 0.82–0.84.
+- **Use:** always show the forecast next to the 5-season baseline and its interval.
+
 ## Prediction intervals in this release
 The conformal q in `final_models.json` uses the last 3 harvest years (2024–2026) as calibration: ±910.6 kg/ha (`rf_all`) and ±817.5 kg/ha (`rf_lagged_modis`) for α = 0.1. These calibration years follow the 2021–22 crisis, so the intervals are wide.
 

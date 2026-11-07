@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
 from src.config import REPO_ROOT, load_config
 
 PROC = REPO_ROOT / "data" / "processed"

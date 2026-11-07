@@ -5,12 +5,12 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
+
 from src.config import REPO_ROOT, load_config
 from src.data.features import Calendar
+from src.experiments import masked_compare as mc
 from src.models.train import folds_for
 from src.validation.splitters import calibration_split, label_published
-
-from src.experiments import masked_compare as mc
 
 PROC = REPO_ROOT / "data" / "processed"
 HAVE = (PROC / mc.MASKS["masked"]).exists() and (PROC / mc.MASKS["unmasked"]).exists()

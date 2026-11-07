@@ -143,6 +143,6 @@ def _mlflow_log(cfg, out_dir, tag, model, seed, splitter, lead, m, secs) -> None
             mlflow.log_params({"tag": tag, "model": model, "seed": seed,
                                "splitter": splitter, "lead_weeks": lead})
             mlflow.log_metrics({k: float(v) for k, v in m.items()
-                                if isinstance(v, (int, float))} | {"seconds": secs})
+                                if isinstance(v, int | float)} | {"seconds": secs})
     except Exception as e:  # noqa: BLE001
         print(f"  (mlflow logging skipped: {type(e).__name__}: {str(e)[:120]})")

@@ -70,7 +70,8 @@ def load_detail(cfg: dict) -> pd.DataFrame:
 
 def summarise(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    groups = ([("district_season", (dist, s), g) for (dist, s), g in df.groupby(["district", "season"])]
+    groups = ([("district_season", (dist, s), g)
+               for (dist, s), g in df.groupby(["district", "season"])]
               + [("season_all_districts", ("ALL", s), g) for s, g in df.groupby("season")]
               + [("overall", ("ALL", "ALL"), df)])
     for level, (dist, s), g in groups:

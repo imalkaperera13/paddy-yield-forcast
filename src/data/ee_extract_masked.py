@@ -64,7 +64,8 @@ def _rows(info) -> pd.DataFrame:
 
 def extract_static(ee, fc, mask, cfg) -> pd.DataFrame:
     """Mask pixel count and area per district (denominator for MODIS valid fraction)."""
-    img = mask.rename("crop").addBands(ee.Image.pixelArea().divide(1e6).multiply(mask).rename("km2"))
+    km2 = ee.Image.pixelArea().divide(1e6).multiply(mask).rename("km2")
+    img = mask.rename("crop").addBands(km2)
     res = img.reduceRegions(collection=fc, reducer=ee.Reducer.sum(), scale=250,
                             tileScale=cfg["earth_engine"]["tile_scale"])
     return _rows(get_with_retry(res.map(lambda f: ee.Feature(None, f.toDictionary())), "static"))
@@ -176,7 +177,8 @@ def main() -> None:
                     failed.append(f"{season}/{what}_{y}")
                     continue
                 df.to_csv(out, index=False)
-                log(f"masked {season} {what} {y} [{tag}]: {len(df)} rows in {time.time() - t0:.0f}s")
+                log(f"masked {season} {what} {y} [{tag}]: {len(df)} rows "
+                    f"in {time.time() - t0:.0f}s")
     log(f"masked extract done. failed: {failed or 'none'}")
 
 

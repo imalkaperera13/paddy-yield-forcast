@@ -242,3 +242,22 @@ Code: `src/validation/splitters.py`; tests: `tests/test_splitters.py`, run on a 
   - The masked features are not adopted. The model card is updated.
 - **Optional follow-ups, not run:** k = 2 mask sensitivity; rolling mask.
 
+
+## PaddyCast app: what is served and why (2026-11-06)
+- **Served model:** random forest per lead (12 / 8 / 4 weeks) on the pilot WorldCover-cropland features, 7 study districts. Step 6 found no gain from the paddy mask, so the simpler unmasked features are served. The RF was the most stable model across leads and has the highest R² of the models, though it does not beat the baseline.
+- **Training:** private Kaggle kernel `07_serving_models` (`src/serving/train.py`), on all published labels in `master_unmasked_7d.parquet`.
+  - Parameters are tuned with the pilot's time-aware inner splits.
+  - The conformal q comes from a proper-set fit (calibration = last 3 harvest years, Mondrian by season), the same procedure as the Step 6 backtest.
+  - `.joblib` files are never committed (`.gitignore`: `*.joblib`, `models/serving/`).
+- **Feature rows:** `src/serving/features.py` reuses the unchanged pilot `features.py` with the saved series, and also builds seasons without a DCS yield.
+  - Its grid starts in the first CHIRPS year, as `build_master` does. Starting it in 2000 made the anomaly columns differ (found and fixed while building).
+  - A test checks that every labelled row equals `master_unmasked_7d.parquet`.
+  - Rows whose forecast date is after the series end (`data_end`, the earliest end of CHIRPS/MODIS/ERA5) are not built. With the series ending 2026-09-30, the only unpublished season is 2026 Yala.
+- **Honesty rules in the app:**
+  - All accuracy and coverage figures come from `results/tables/masked_*.csv` (Step 6).
+  - Seasons the model was trained on are flagged `in_training_data` and labelled as not a fair test.
+  - The shock flag only marks pre-registered shock seasons; the app states that new shocks cannot be foreseen.
+- **Library pins:** the pickles are saved by Kaggle with scikit-learn 1.6.1 / numpy 2.1.3, so `requirements-app.txt` pins those. The API reports a version mismatch in `/health`.
+- **CI:** ruff 0.8.4, full pytest (API tests on a SYNTHETIC fixture; data-dependent tests skip), Docker build plus smoke test, and a check that no `.joblib`/`.pkl`/`.parquet` file is tracked.
+  - `test_kaggle.py` was updated for the new kernels: the pilot set plus 06a, 06b and 07; each kernel uses one of the two private data datasets.
+  - One data-dependent test in `test_static_mask.py` now skips without data.

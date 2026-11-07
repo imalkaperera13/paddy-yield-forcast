@@ -50,3 +50,6 @@ setup_log.txt
 requirements-freeze.txt
 *.joblib
 kaggle_dataset/
+
+# --- PaddyCast app: served models come from the private Kaggle output only ---
+models/serving/

@@ -22,7 +22,10 @@ def first_test_order(cfg):
 
 
 def test_season_order_matches_data_convention():
-    d = pd.read_csv(REPO_ROOT / "data" / "interim" / "dcs_yield_tidy.csv")
+    p = REPO_ROOT / "data" / "interim" / "dcs_yield_tidy.csv"
+    if not p.exists():
+        pytest.skip("DCS table not present (git-ignored data)")
+    d = pd.read_csv(p)
     for r in d.sample(50, random_state=0).itertuples():
         assert sm.season_order(r.season, r.season_year) == r.season_order
 

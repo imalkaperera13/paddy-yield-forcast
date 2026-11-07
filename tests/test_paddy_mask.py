@@ -5,9 +5,9 @@ import datetime as dt
 import pandas as pd
 import pytest
 
+from scripts.mask_validation import agreement
 from src.config import load_config
 from src.data.paddy_mask import season_windows
-from scripts.mask_validation import agreement
 
 
 def test_windows_follow_season_anchor():

@@ -8,3 +8,10 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "app", "dashboard"]
+
+[tool.ruff.lint.per-file-ignores]
+# thin Kaggle wrappers: sys.path is set up before importing src
+"kaggle/kernels/*/run.py" = ["E402", "E501"]

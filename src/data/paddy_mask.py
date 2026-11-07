@@ -41,8 +41,7 @@ import json
 import pandas as pd
 
 from src.config import REPO_ROOT, load_config
-from src.data.ee_extract import (MODIS_ID, cropland_fraction, ee_init, get_with_retry,
-                                 log)
+from src.data.ee_extract import MODIS_ID, cropland_fraction, ee_init, get_with_retry, log
 
 OUT = REPO_ROOT / "data" / "interim" / "ee" / "mask"
 OUT_TEST = REPO_ROOT / "data" / "interim" / "ee" / "mask_test"
@@ -168,7 +167,8 @@ def seasons_to_run(cfg: dict, codes: list[str], years: tuple[int, int] | None):
     d = d[d["adm2_pcode"].isin(codes) & d["sown_ha"].notna()]
     out = []
     today = dt.date.today()
-    for (season, sy) in sorted(set(zip(d["season"], d["season_year"])), key=lambda t: (t[1], t[0])):
+    pairs = set(zip(d["season"], d["season_year"], strict=True))
+    for (season, sy) in sorted(pairs, key=lambda t: (t[1], t[0])):
         w = season_windows(cfg, season, int(sy))
         if w["flood"][0] < MOD09A1_START or w["harvest"][1] > today:
             continue
