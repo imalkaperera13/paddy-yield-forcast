@@ -145,6 +145,7 @@ kaggle:
   data_slug: paddy-master-table
   data_title: Paddy master table
   code_slug: paddy-yield-code
+  masked_data_slug: paddycast-masked   # Step 6 + serving models (7 study districts)
   code_title: Paddy yield source code
   internet: false               # kernels need no internet: code arrives as a private dataset
   gpu: false                    # tree models are CPU; GPU only if an LSTM is requested
