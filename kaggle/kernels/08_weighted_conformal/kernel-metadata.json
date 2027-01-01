@@ -1,0 +1,20 @@
+{
+  "id": "<USERNAME>/paddy-08-weighted-conformal",
+  "title": "paddy-08-weighted-conformal",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "<USERNAME>/paddycast-masked",
+    "<USERNAME>/paddy-yield-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "<USERNAME>/paddy-06a-masked-models",
+    "<USERNAME>/paddy-06b-masked-followups"
+  ],
+  "model_sources": []
+}

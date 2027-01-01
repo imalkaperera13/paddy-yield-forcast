@@ -261,3 +261,15 @@ Code: `src/validation/splitters.py`; tests: `tests/test_splitters.py`, run on a 
 - **CI:** ruff 0.8.4, full pytest (API tests on a SYNTHETIC fixture; data-dependent tests skip), Docker build plus smoke test, and a check that no `.joblib`/`.pkl`/`.parquet` file is tracked.
   - `test_kaggle.py` was updated for the new kernels: the pilot set plus 06a, 06b and 07; each kernel uses one of the two private data datasets.
   - One data-dependent test in `test_static_mask.py` now skips without data.
+
+## Task 18 pre-registration: recency-weighted conformal for shock seasons (2027-01-02)
+Written and committed **before** kernel 08 is run. Nothing below may change after the results are seen.
+- **Question (RQ3 follow-up):** the pilot's 90% split-conformal intervals covered only 56–60% of rows in the 4 shock seasons named in advance. Does giving recent errors more weight (Barber et al., 2023) raise shock-season coverage?
+- **Setup (served configuration):** unmasked (WorldCover-cropland) features, 7 districts, leads 12 / 8 / 4, seed 42, models `random_forest` and `baseline_last5`. Point forecasts are the saved forward-chaining predictions of kernel 06a v1; **no model is refitted**.
+- **Calibration pool for test season t:** absolute errors of every earlier forward-chaining test row whose DCS label is published by t's forecast date (harvest_ref + 6-month lag ≤ forecast date). Every pooled error is out of sample.
+- **Weights:** w_i = ρ^age_i, age_i = years between the harvest references of row i and of t; the test point has weight 1 and mass at +∞. ρ ∈ {1.0, 0.9, 0.8}; ρ = 1.0 is the unweighted version of the same pool. Variants: pooled (both seasons) and Mondrian (same season type only). α = 0.1.
+- **Rows scored:** test rows whose pooled calibration pool has ≥ 20 errors. The same rows are scored for every method.
+- **Comparison:** kernel 06b v1 split conformal (standard, last 3 harvest years of the training window) on the same rows.
+- **Primary test (one family):** RF, ρ = 0.9, pooled vs 06b standard; coverage on the 4 named shock seasons (Maha 2010, Maha 2021, Yala 2022, Maha 2022); exact McNemar test per lead; Holm over the 3 leads. Everything else (ρ = 0.8, ρ = 1.0, Mondrian, baseline, non-shock rows, widths) is descriptive only.
+- **Expected limitation, stated in advance:** a recency weight can only react after a shock has started. Maha 2021/22 is forecast before any shock-season error is in the pool (its label is not yet published), so little change is expected there; Yala 2022 and Maha 2022 can benefit. Wider intervals after shocks are a cost and are reported (mean finite width, share infinite).
+- **Code:** `src/experiments/weighted_conformal.py`, tests `tests/test_weighted_conformal.py`, kernel `kaggle/kernels/08_weighted_conformal` (private, CPU, internet off; inputs: code dataset + 06a and 06b outputs).
