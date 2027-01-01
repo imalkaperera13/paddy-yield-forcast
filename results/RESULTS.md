@@ -274,3 +274,26 @@ Paired Wilcoxon on per-row absolute errors (seed-averaged), 231 pairs. Holm acro
   - The static mask is conservative and falls below DCS sown area after 2008 (e.g. Anuradhapura Yala ratio 1.25 → 0.52; `mask_static_validation.csv`).
   - The 2021–22 fertiliser-ban seasons dominate the errors, and no feature can see them.
 
+
+## 12. Task 18: recency-weighted conformal intervals for shock seasons (`wcp_*.csv`)
+- **Source:** Kaggle kernel `imalkaperera/paddy-08-weighted-conformal` v1, code commit `e35b7f8` (pre-registration in `docs/decisions.md`, pushed before the run). No training: it reuses the saved forward-chaining predictions of kernel 06a v1 and compares them with the 06b v1 split-conformal intervals on the same rows.
+- **Setup (served configuration):** unmasked features, 7 districts, leads 12 / 8 / 4, seed 42, RF and baseline. Calibration pool for each test season = all earlier out-of-sample errors whose DCS label is published by its forecast date; weights ρ^age, ρ ∈ {1.0, 0.9, 0.8}; pooled and Mondrian variants; target 90%. Rows scored: those with ≥ 20 errors in the pool, 203 per lead (the first test seasons and Maha 2010/11 are excluded by this rule).
+- **Primary test (pre-registered): no difference.** RF, ρ = 0.9 pooled vs split conformal, on the named shock seasons (21 rows per lead: Maha 2021/22, Yala 2022, Maha 2022/23): coverage 0.333 for both at every lead. The two methods cover exactly the same rows (0 discordant pairs), exact McNemar p = 1.0 (Holm p = 1.0).
+- **Why:** Maha 2021/22 and Yala 2022 are both missed (0 of 7) by every method. When they are forecast, no shock-season error is yet in any calibration pool (the Maha 2021/22 label is not published until after the Yala 2022 forecast dates). Maha 2022/23 is covered by both (7 of 7). This matches the limitation stated in advance.
+
+**RF, all 203 rows per lead (descriptive, not tested):**
+
+| method | coverage L12 / L8 / L4 | mean width (kg/ha) L12 / L8 / L4 |
+|---|---|---|
+| split conformal (06b, last 3 harvest years) | 0.882 / 0.872 / 0.897 | 2,436 / 2,453 / 2,467 |
+| pooled, ρ = 1.0 (same longer pool, no weights) | 0.901 / 0.906 / 0.906 | 2,244 / 2,212 / 2,194 |
+| pooled, ρ = 0.9 | 0.901 / 0.906 / 0.906 | 2,339 / 2,330 / 2,301 |
+| pooled, ρ = 0.8 | 0.901 / 0.906 / 0.906 | 2,469 / 2,442 / 2,431 |
+| Mondrian, ρ = 0.9 | 0.887 / 0.887 / 0.897 | 2,359 / 2,349 / 2,344 |
+
+- Outside the shock seasons (182 rows) the pooled intervals cover 0.967–0.973 and split conformal 0.934–0.962.
+- **The recency weight itself adds nothing.** ρ = 1.0 has the same coverage as ρ = 0.9 and ρ = 0.8, with narrower intervals. The small gain over split conformal comes from the longer calibration pool (all earlier out-of-sample errors instead of the last 3 harvest years), not from weighting recent errors more.
+- **After the crisis:** split conformal stays very wide while the 2021–22 errors are inside its 3-year window (RF about 3,700–4,150 kg/ha for Maha 2022/23 to Yala 2025), then narrows sharply once they leave it (Maha 2025/26: 1,430–1,741 kg/ha). There its coverage falls to 0.71 at lead 4 and 0.00 at lead 8, against 0.86 and 1.00 for pooled ρ = 0.9 (2,468–2,588 kg/ha). Maha 2025/26 is not a named shock season, so this is descriptive only.
+- **Baseline:** the same pattern. Overall 0.882 (pooled ρ = 0.9) vs 0.872 (split), widths 2,120 vs 2,309 kg/ha; named shock seasons 0.333 for both.
+- **Note on earlier figures:** the 56–60% shock-season coverage in §8 is from the 25-district lead-0 pilot (4 named shock seasons, 99 rows). The 33% here is stage 2 (7 districts, leads 12 / 8 / 4, 3 scored shock seasons). They are different samples and should be quoted separately.
+- **Reading:** no conformal recalibration can cover the first seasons of a shock, because no evidence of the shock is published before they are forecast. Better shock-season intervals would need information the model does not have (for example policy announcements or input-supply data), not a different calibration rule.
