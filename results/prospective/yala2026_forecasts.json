@@ -1,0 +1,952 @@
+{
+  "saved_at_utc": "2027-01-01T19:27:41Z",
+  "model_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1",
+  "data_end": "2026-09-30",
+  "forecasts": [
+    {
+      "district": "AMPARA",
+      "adm2_pcode": "LK52",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 12,
+      "forecast_date": "2026-06-10",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4945.5,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4097.0,
+        "upper_kg_ha": 5793.9,
+        "half_width_kg_ha": 848.5,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4816.3,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead12.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "AMPARA",
+      "adm2_pcode": "LK52",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 8,
+      "forecast_date": "2026-07-08",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 5001.1,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4210.7,
+        "upper_kg_ha": 5791.5,
+        "half_width_kg_ha": 790.4,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4816.3,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead8.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "AMPARA",
+      "adm2_pcode": "LK52",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 4,
+      "forecast_date": "2026-08-05",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 5073.3,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4304.5,
+        "upper_kg_ha": 5842.1,
+        "half_width_kg_ha": 768.8,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4816.3,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead4.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "ANURADHAPURA",
+      "adm2_pcode": "LK71",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 12,
+      "forecast_date": "2026-06-10",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4646.9,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 3798.4,
+        "upper_kg_ha": 5495.3,
+        "half_width_kg_ha": 848.5,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4423.0,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead12.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "ANURADHAPURA",
+      "adm2_pcode": "LK71",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 8,
+      "forecast_date": "2026-07-08",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4676.5,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 3886.2,
+        "upper_kg_ha": 5466.9,
+        "half_width_kg_ha": 790.4,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4423.0,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead8.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "ANURADHAPURA",
+      "adm2_pcode": "LK71",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 4,
+      "forecast_date": "2026-08-05",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4769.8,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4001.0,
+        "upper_kg_ha": 5538.6,
+        "half_width_kg_ha": 768.8,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4423.0,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead4.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "BATTICALOA",
+      "adm2_pcode": "LK51",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 12,
+      "forecast_date": "2026-06-10",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4188.3,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 3339.9,
+        "upper_kg_ha": 5036.8,
+        "half_width_kg_ha": 848.5,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 3901.1,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead12.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "BATTICALOA",
+      "adm2_pcode": "LK51",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 8,
+      "forecast_date": "2026-07-08",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4247.4,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 3457.1,
+        "upper_kg_ha": 5037.8,
+        "half_width_kg_ha": 790.4,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 3901.1,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead8.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "BATTICALOA",
+      "adm2_pcode": "LK51",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 4,
+      "forecast_date": "2026-08-05",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4262.7,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 3493.9,
+        "upper_kg_ha": 5031.6,
+        "half_width_kg_ha": 768.8,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 3901.1,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead4.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "HAMBANTOTA",
+      "adm2_pcode": "LK33",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 12,
+      "forecast_date": "2026-06-10",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 5474.4,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4625.9,
+        "upper_kg_ha": 6322.9,
+        "half_width_kg_ha": 848.5,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 5382.1,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead12.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "HAMBANTOTA",
+      "adm2_pcode": "LK33",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 8,
+      "forecast_date": "2026-07-08",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 5457.1,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4666.7,
+        "upper_kg_ha": 6247.5,
+        "half_width_kg_ha": 790.4,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 5382.1,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead8.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "HAMBANTOTA",
+      "adm2_pcode": "LK33",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 4,
+      "forecast_date": "2026-08-05",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 5523.8,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4755.0,
+        "upper_kg_ha": 6292.6,
+        "half_width_kg_ha": 768.8,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 5382.1,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead4.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "KURUNEGALA",
+      "adm2_pcode": "LK61",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 12,
+      "forecast_date": "2026-06-10",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 3936.5,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 3088.1,
+        "upper_kg_ha": 4785.0,
+        "half_width_kg_ha": 848.5,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 3658.3,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead12.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "KURUNEGALA",
+      "adm2_pcode": "LK61",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 8,
+      "forecast_date": "2026-07-08",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 3911.8,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 3121.4,
+        "upper_kg_ha": 4702.1,
+        "half_width_kg_ha": 790.4,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 3658.3,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead8.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "KURUNEGALA",
+      "adm2_pcode": "LK61",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 4,
+      "forecast_date": "2026-08-05",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 3958.6,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 3189.8,
+        "upper_kg_ha": 4727.5,
+        "half_width_kg_ha": 768.8,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 3658.3,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead4.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "POLONNARUWA",
+      "adm2_pcode": "LK72",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 12,
+      "forecast_date": "2026-06-10",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 5093.9,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4245.4,
+        "upper_kg_ha": 5942.4,
+        "half_width_kg_ha": 848.5,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 5110.9,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead12.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "POLONNARUWA",
+      "adm2_pcode": "LK72",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 8,
+      "forecast_date": "2026-07-08",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 5161.9,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4371.5,
+        "upper_kg_ha": 5952.3,
+        "half_width_kg_ha": 790.4,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 5110.9,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead8.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "POLONNARUWA",
+      "adm2_pcode": "LK72",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 4,
+      "forecast_date": "2026-08-05",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 5310.1,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4541.2,
+        "upper_kg_ha": 6078.9,
+        "half_width_kg_ha": 768.8,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 5110.9,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead4.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "TRINCOMALEE",
+      "adm2_pcode": "LK53",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 12,
+      "forecast_date": "2026-06-10",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4934.0,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4085.6,
+        "upper_kg_ha": 5782.5,
+        "half_width_kg_ha": 848.5,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4859.7,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead12.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "TRINCOMALEE",
+      "adm2_pcode": "LK53",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 8,
+      "forecast_date": "2026-07-08",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4940.9,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4150.5,
+        "upper_kg_ha": 5731.3,
+        "half_width_kg_ha": 790.4,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4859.7,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead8.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    },
+    {
+      "district": "TRINCOMALEE",
+      "adm2_pcode": "LK53",
+      "season": "Yala",
+      "season_year": 2026,
+      "season_label": "2026 Yala",
+      "weeks_before_harvest": 4,
+      "forecast_date": "2026-08-05",
+      "data_end": "2026-09-30",
+      "point_forecast_kg_ha": 4979.9,
+      "interval": {
+        "level": 0.9,
+        "lower_kg_ha": 4211.1,
+        "upper_kg_ha": 5748.8,
+        "half_width_kg_ha": 768.8,
+        "method": "split conformal, Mondrian by season",
+        "calibration_harvest_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "n_calibration": 14
+      },
+      "baseline_kg_ha": 4859.7,
+      "observed_yield_kg_ha": null,
+      "in_training_data": false,
+      "shock_warning": {
+        "flag": false,
+        "reason": "Not a known shock season. The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      },
+      "model": {
+        "name": "random_forest",
+        "file": "rf_lead4.joblib",
+        "features": "WorldCover cropland (pilot), unmasked",
+        "train_harvest_years": [
+          2000,
+          2026
+        ],
+        "code_commit": "9ca32a1b9c25c996d0fd17028b6b73133e38b9e1"
+      },
+      "notes": [
+        "DCS has not published this season's yield yet: this is a forecast.",
+        "The model cannot see policy, economic or flood shocks. In the named shock seasons (e.g. the 2021/22 fertiliser ban) every model over-forecast by far more than the interval width."
+      ]
+    }
+  ]
+}
