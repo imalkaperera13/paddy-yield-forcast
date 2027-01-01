@@ -143,3 +143,6 @@ build plus smoke test on every push.
 - The API tests use a SYNTHETIC fixture, so CI needs no models or data. Tests that need the
   git-ignored data skip.
 - CI also fails if any `.joblib`, `.pkl` or `.parquet` file is tracked.
+
+## Licence
+Code: MIT (see LICENSE). Data (DCS statistics, MODIS, CHIRPS, ERA5-Land, ESA WorldCover) are not covered and keep their own licences.
